@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>August 2026 — Card View · Post-Celebration Integration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1c18;--ink-soft:#3a3d36;--ink-faint:#6b6e64;--ink-dim:#9a9d94;
+    --bg:#ffffff;--bg-deep:#f9f9f6;--bg-card:#fafaf6;--bg-day:#ffffff;
+    --line:#d9d6cd;--line-soft:#e8e6df;--line-faint:#f0eee8;
+    --gold:#a6864a;--gold-soft:#8a6f3c;--gold-dim:#bfa472;
+    --green:#3d7547;--green-deep:#dff0e2;
+    --blue:#3d6e8a;--blue-deep:#dde9f0;
+    --violet:#6e5d8f;--violet-deep:#e6e0ef;
+    --amber:#a07a18;--amber-deep:#f5edd4;
+    --pink:#a85574;--pink-deep:#f0dfe7;
+    --rose:#a3563a;
+    --teal:#3a7868;--teal-deep:#dfeae6;
+    --serif-display:'Fraunces',Georgia,serif;
+    --serif-head:'Cormorant Garamond',Georgia,serif;
+    --serif-body:'EB Garamond',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--serif-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;position:relative;}
+  
+  .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 22px 100px;}
+
+  header.mast{padding:48px 0 20px;text-align:center;}
+  .kicker{font-family:var(--serif-head);letter-spacing:.4em;text-transform:uppercase;font-size:11.5px;color:var(--gold);font-weight:600;margin-bottom:14px;padding-left:.4em;}
+  h1{font-family:var(--serif-display);font-weight:400;font-size:clamp(34px,6vw,52px);line-height:1.04;letter-spacing:-.015em;margin-bottom:12px;}
+  h1 em{font-style:italic;color:var(--gold);}
+  .dek{font-family:var(--serif-head);font-size:17.5px;color:var(--ink-soft);font-style:italic;max-width:560px;margin:0 auto;line-height:1.5;}
+
+  /* coverage flag bar */
+  .coverage-flag{margin:30px 0 8px;padding:18px 22px;border:1px solid var(--amber);border-radius:3px;background:linear-gradient(180deg,rgba(160,122,24,.1),transparent);}
+  .coverage-flag .lab{font-family:var(--serif-head);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:6px;}
+  .coverage-flag p{font-family:var(--serif-body);font-size:15.5px;line-height:1.55;color:var(--ink-soft);}
+
+  .sec-label{font-family:var(--serif-head);font-size:11.5px;letter-spacing:.28em;color:var(--gold-soft);text-transform:uppercase;margin:40px 0 4px;font-weight:600;}
+  h2{font-family:var(--serif-display);font-weight:400;font-size:clamp(22px,3.8vw,28px);line-height:1.1;margin-bottom:6px;}
+  .h2-sub{font-family:var(--serif-head);font-style:italic;font-size:15.5px;color:var(--gold);margin-bottom:12px;}
+
+  /* ===== STANDING REFERENCE SECTIONS ===== */
+  .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;}
+  .ref{padding:16px 18px;border:1px solid var(--line-soft);border-radius:3px;background:var(--bg-card);}
+  .ref .rh{font-family:var(--serif-head);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-bottom:8px;}
+  .ref .rn{font-family:var(--serif-display);font-size:17px;line-height:1.15;margin-bottom:8px;color:var(--ink);}
+  .ref ul{list-style:none;}
+  .ref li{font-family:var(--serif-body);font-size:14.5px;color:var(--ink-soft);padding:4px 0 4px 16px;position:relative;line-height:1.45;}
+  .ref li::before{content:"·";position:absolute;left:4px;color:var(--gold-soft);}
+  .ref li b{font-family:var(--serif-head);color:var(--gold);font-weight:600;font-style:normal;}
+
+  .ref.anchors{border-color:rgba(214,178,101,.35);}
+  .ref.anchors .rh{color:var(--gold);}
+  .ref.team{border-color:rgba(90,156,100,.3);}
+  .ref.team .rh{color:var(--green);}
+  .ref.selfcare{border-color:rgba(143,123,176,.3);}
+  .ref.selfcare .rh{color:var(--violet);}
+  .ref.scaling{border-color:rgba(106,147,176,.3);}
+  .ref.scaling .rh{color:var(--blue);}
+  .ref.theme{border-color:rgba(90,176,156,.3);}
+  .ref.theme .rh{color:var(--teal);}
+  .ref.schoolprep{border-color:rgba(201,123,157,.3);}
+  .ref.schoolprep .rh{color:var(--pink);}
+
+  /* ===== DAY CARDS ===== */
+  .day{margin-top:14px;padding:18px 22px;border:1px solid var(--line);border-radius:3px;background:var(--bg-day);page-break-inside:avoid;}
+  .day.weekend{border-color:var(--line-soft);background:linear-gradient(180deg,rgba(58,31,44,.05),var(--bg-day));}
+  .day.event{border-color:var(--gold-dim);}
+  .day.minimal{border-color:var(--rose);background:linear-gradient(180deg,rgba(58,32,24,.1),var(--bg-day));}
+  .day.coverage{border-color:var(--amber);}
+
+  .day-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line-soft);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap;gap:10px;}
+  .day-date{font-family:var(--serif-display);font-size:24px;color:var(--ink);line-height:1;}
+  .day-date b{color:var(--gold);font-weight:500;font-style:italic;}
+  .day-tags{display:flex;gap:6px;flex-wrap:wrap;}
+  .tag{font-family:var(--serif-head);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:3px 9px;border-radius:30px;border:1px solid;line-height:1.2;}
+  .tag.event{color:var(--gold);border-color:var(--gold-dim);}
+  .tag.minimal{color:var(--rose);border-color:var(--rose);background:rgba(58,32,24,.1);}
+  .tag.coverage{color:var(--amber);border-color:var(--amber);}
+  .tag.shabbat{color:var(--pink);border-color:var(--pink);}
+  .tag.school{color:var(--blue);border-color:var(--blue);}
+  .tag.theme{color:var(--teal);border-color:var(--teal);}
+
+  .day-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:680px){.day-cols{grid-template-columns:1fr;}}
+
+  .day-col h4{font-family:var(--serif-head);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-bottom:6px;}
+  .day-col h4.am{color:var(--gold);}
+  .day-col h4.pm{color:var(--violet);}
+
+  .item{font-family:var(--serif-body);font-size:14.5px;color:var(--ink-soft);padding:5px 0 5px 14px;position:relative;line-height:1.5;}
+  .item::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--gold-soft);opacity:.7;}
+  .item.family::before{background:var(--pink);}
+  .item.work::before{background:var(--green);}
+  .item.house::before{background:var(--blue);}
+  .item.selfcare::before{background:var(--violet);}
+  .item.camp::before{background:var(--teal);}
+  .item.girls::before{background:var(--rose);}
+  .item.open-line::before{background:var(--amber);}
+  .item.open-line{color:var(--amber);font-style:italic;}
+  .item b{font-family:var(--serif-head);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-right:6px;}
+  .item.family b{color:var(--pink);}
+  .item.work b{color:var(--green);}
+  .item.house b{color:var(--blue);}
+  .item.selfcare b{color:var(--violet);}
+  .item.camp b{color:var(--teal);}
+  .item.girls b{color:var(--rose);}
+  .item.open-line b{color:var(--amber);}
+
+  .nx{font-family:var(--serif-head);font-style:italic;font-size:14px;color:var(--ink-faint);padding:8px 0 4px 14px;}
+
+  /* minimal day box */
+  .minimal-box{padding:14px 16px;border:1px dashed var(--rose);border-radius:3px;background:rgba(58,32,24,.05);margin-top:10px;}
+  .minimal-box h5{font-family:var(--serif-head);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:6px;}
+  .minimal-box p{font-family:var(--serif-body);font-size:14px;color:var(--ink-soft);font-style:italic;line-height:1.55;}
+  .minimal-box ul{list-style:none;margin-top:6px;}
+  .minimal-box li{font-family:var(--serif-body);font-size:13.5px;color:var(--ink-soft);padding:3px 0 3px 12px;position:relative;}
+  .minimal-box li::before{content:"·";position:absolute;left:2px;color:var(--rose);}
+
+  /* week labels */
+  .week-label{font-family:var(--serif-head);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin:40px 0 6px;padding-left:2px;border-top:1px solid var(--line-soft);padding-top:24px;}
+
+  footer.colophon{margin-top:60px;padding-top:24px;border-top:1px solid var(--line-soft);text-align:center;color:var(--ink-faint);font-family:var(--serif-head);font-style:italic;font-size:15px;line-height:1.7;}
+
+  @media print{
+    body{background:white;color:black;font-size:11pt;}
+    .day{page-break-inside:avoid;border-color:#888;background:white;}
+    .ref{background:#f8f8f8;border-color:#888;}
+    h1,h2,h4,h5{color:black;}
+    .item,.minimal-box p,.nx,.dek{color:#333;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="kicker">August 2026 · Post-Celebration Architecture</div>
+    <h1>The Late Summer <em>Bridge</em></h1>
+    <p class="dek">An integrated roadmap of the August transition. The Bat Mitzvah is held and completed; the focus moves from celebration execution to low-demand summer camps, asynchronous business scaling, and systematic back-to-school sensory adaptation.</p>
+  </header>
+
+  <!-- ===== COVERAGE FLAG ===== -->
+  <div class="coverage-flag">
+    <div class="lab">The Late-August Rhythm Strategy</div>
+    <p>Following <b>8/21</b>, formal camp options conclude. The remaining weekdays are built as open connection spaces using the designated <i>"Open Line"</i> protocol. Protect the morning high-productivity 9:30–4:30 block via passive pipelines and Buffer automation, keeping afternoon care asynchronous and organic.</p>
+  </div>
+
+  <!-- ===== STANDING REFERENCE ===== -->
+  <div class="sec-label">Standing structures · held once · referenced by all days</div>
+  <h2>The Post-Celebration Anchors</h2>
+  <div class="h2-sub">running underneath the daily view · keeping operational demands predictable</div>
+
+  <div class="ref-grid">
+
+    <div class="ref anchors">
+      <div class="rh">Daily Timing Framework · M–F</div>
+      <div class="rn">The protected daylight shape</div>
+      <ul>
+        <li><b>7–9 AM</b> Family Connection — breakfast rotation, protein focus, hydration</li>
+        <li><b>9–11 AM</b> Work Block 1 — Asynchronous operations, digital design updates</li>
+        <li><b>11–1 PM</b> Work Block 2 — Passive income analytics, checkout testing, consults</li>
+        <li><b>1–3 PM</b> Work Block 3 — Buffer batching, content design, subscription updates</li>
+        <li><b>5–6 PM</b> Transition Window — kitchen reset, low-demand dinner design</li>
+        <li><b>9–10 PM</b> Decompression — nervous system wind-down, screen boundaries</li>
+      </ul>
+    </div>
+
+    <div class="ref theme">
+      <div class="rh">Theme Days · 10/3 Rule Enforced</div>
+      <div class="rn">Low-demand physical space maintenance</div>
+      <ul>
+        <li><b>Mon</b> Reset — sheet change, baseline waste processing, sorting</li>
+        <li><b>Tue</b> Sanitize — rapid counter wipe, bathroom validation</li>
+        <li><b>Wed</b> Floors — high-traffic vacuuming zone focus</li>
+        <li><b>Thu</b> Surfaces — light dust clearing, textile management</li>
+        <li><b>Fri</b> Inventory — clean out refrigeration space, clear materials</li>
+        <li><b>Sat/Sun</b> Zero Pressure — physical maintenance demands removed</li>
+        <li>Daily micro-resets restricted to 10–15 minute functional intervals.</li>
+      </ul>
+    </div>
+
+    <div class="ref team">
+      <div class="rh">Household Operational Division</div>
+      <div class="rn">Predictable animal and home tracking</div>
+      <ul>
+        <li><b>AM</b> Animal hydration/nutrition · kitchen management · resource supply</li>
+        <li><b>PM</b> Animal check · next-day meal strategy · space alignment</li>
+        <li><b>Weekly</b> Outer terrain maintenance · plant hydration loops · device collection</li>
+        <li><b>Daily Safety</b> High-grade sun defense and insect remediation application</li>
+      </ul>
+    </div>
+
+    <div class="ref selfcare">
+      <div class="rh">Nervous System Preservation</div>
+      <div class="rn">Held loosely · non-negotiable foundations</div>
+      <ul>
+        <li>Skin hydration loops · supplemental routine alignment</li>
+        <li>Scalp physical regulation · text/asynchronous processing intervals</li>
+        <li>Centralized device connection strategy — away from immediate proximity</li>
+        <li>Bi-weekly natural pace walking adjustments</li>
+        <li>Weekly integrated family baseline meal configuration</li>
+      </ul>
+    </div>
+
+    <div class="ref scaling">
+      <div class="rh">Passive Asset Scaling · Post-July</div>
+      <div class="rn">Asynchronous asset architecture</div>
+      <ul>
+        <li><b>Curated by ME</b> Style track optimization — focus on rapid execution assets</li>
+        <li><b>Mindful Messaging</b> Text-based community metrics monitoring</li>
+        <li><b>Buffer Management</b> Complete scheduling isolation to preserve daylight slots</li>
+        <li>Shopify infrastructure diagnostic loops and digital pipeline security</li>
+      </ul>
+    </div>
+
+    <div class="ref schoolprep">
+      <div class="rh">Back-to-School Sensory Sync</div>
+      <div class="rn">Systematic physical adaptation</div>
+      <ul>
+        <li><b>Textile Diagnostics</b> Extended wear-testing of outfits for internal tag/seam stress</li>
+        <li><b>Asynchronous Logistics</b> Segmented supply sorting (one target bin per instance)</li>
+        <li><b>Circadian Shifting</b> Gradual sleep termination adjustments (-15m intervals starting 8/24)</li>
+        <li>Nervous system validation loops during transition spikes</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ===== DAYS ===== -->
+
+  <div class="week-label">Week 1 · August 1–9 · The Geographical Split & Travel Loop</div>
+
+  <!-- SAT 8/1 -->
+  <div class="day weekend">
+    <div class="day-head">
+      <div class="day-date">Sat · <b>August 1</b></div>
+      <div class="day-tags"><span class="tag">Family Transition</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item girls"><b>Ana</b> Departure loop: Gaides Beach House journey initiates</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item family">Low-demand pacing setup at home</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUN 8/2 -->
+  <div class="day weekend">
+    <div class="day-head">
+      <div class="day-date">Sun · <b>August 2</b></div>
+      <div class="day-tags"><span class="tag">Logistics Prep</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item family">Bismarck route preparation and physical packing loop</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item house">Waste tracking to outer containment perimeter</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MON 8/3 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Mon · <b>August 3</b></div>
+      <div class="day-tags"><span class="tag coverage">Bismarck Journey</span><span class="tag theme">Mon Reset</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item family"><b>Travel</b> Michelle &amp; Adi shift to Bismarck vector</div>
+        <div class="item work"><b>Work</b> Mobile administrative preservation (Asynchronous monitoring only)</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item camp"><b>Adi</b> Madison Summer Explore camp · Turtle Lake (1:00 PM – 4:00 PM)</div>
+        <div class="item girls"><b>Ana</b> Beach House sequence tracking</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUE 8/4 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Tue · <b>August 4</b></div>
+      <div class="day-tags"><span class="tag coverage">Bismarck Region</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item family">Bismarck local connection layout</div>
+        <div class="item work"><b>Work 9–11</b> High-priority pipeline assessment via remote connection</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item camp"><b>Adi</b> Madison Summer Explore camp · Turtle Lake (1:00 PM – 4:00 PM)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WED 8/5 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Wed · <b>August 5</b></div>
+      <div class="day-tags"><span class="tag coverage">Bismarck Region</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item family">Bismarck pacing dynamics</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item camp"><b>Adi</b> Madison Summer Explore camp · Turtle Lake (1:00 PM – 4:00 PM)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THU 8/6 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Thu · <b>August 6</b></div>
+      <div class="day-tags"><span class="tag coverage">Bismarck Return Loop</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item family">Re-packing loop and regional closure tasks</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item camp"><b>Adi</b> Madison Summer Explore camp · Turtle Lake (1:00 PM – 4:00 PM · Final Session)</div>
+        <div class="item family"><b>Transit</b> Return sequence execution back to Shoreview footprint</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRI 8/7 -->
+  <div class="day event">
+    <div class="day-head">
+      <div class="day-date">Fri · <b>August 7</b></div>
+      <div class="day-tags"><span class="tag event">Adi All Day Zoo</span><span class="tag shabbat">Shabbat Eve</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Adi</b> All-day MN Zoo Field Trip departure setup</div>
+        <div class="item work"><b>Work 9–1</b> High-Focus Operational Window — Uninterrupted design block</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item work"><b>Work 1–4:30</b> Subscription asset construction and validation checks</div>
+        <div class="item family"><b>Shabbat</b> Home convergence ritual at sundown</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAT 8/8 -->
+  <div class="day weekend">
+    <div class="day-head">
+      <div class="day-date">Sat · <b>August 8</b></div>
+      <div class="day-tags"><span class="tag">System Rest</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item selfcare">Extended physical restoration window</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item family">Quiet integration and environment stabilization</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUN 8/9 -->
+  <div class="day weekend">
+    <div class="day-head">
+      <div class="day-date">Sun · <b>August 9</b></div>
+      <div class="day-tags"><span class="tag">Family Reconvergence</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item family">Full domestic footprint reset and meal strategy layout</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item girls"><b>Ana</b> Return loop from Beach House trip concludes</div>
+        <div class="item house">Outbound sanitation allocation to exterior tracking arrays</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-label">Week 2 · August 10–14 · Dual-Camp Operational Maxima Block</div>
+
+  <!-- MON 8/10 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Mon · <b>August 10</b></div>
+      <div class="day-tags"><span class="tag coverage">Dual Camps Active</span><span class="tag theme">Mon Reset</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Adi</b> All Day Sport Camp · Turtle Lake (9:00 AM – 4:00 PM)</div>
+        <div class="item work"><b>Work 9:30–1</b> Protected asset development and subscriber sequence architecture</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item camp"><b>Ana</b> YPC Hadestown Camp (1:00 PM – 4:00 PM)</div>
+        <div class="item work"><b>Work 1–4:30</b> Buffer packaging automation and design updates</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUE 8/11 -->
+  <div class="day event">
+    <div class="day-head">
+      <div class="day-date">Tue · <b>August 11</b></div>
+      <div class="day-tags"><span class="tag event">TDU Final Auditions</span><span class="tag minimal">Compressed Work</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Adi</b> All Day Sport Camp · Turtle Lake (9:00 AM – 4:00 PM)</div>
+        <div class="item work"><b>Work 9:30–11:30</b> Bare-minimum triage and critical communication response</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item camp"><b>Ana</b> YPC Hadestown Camp (1:00 PM – 4:00 PM)</div>
+        <div class="item girls"><b>Big Event</b> TDU Dance Final Auditions window initiates</div>
+      </div>
+    </div>
+    <div class="minimal-box">
+      <h5>Audition Window Protocol</h5>
+      <p>The afternoon is allocated to critical evaluation performance tracks. Work platforms are isolated following noon.</p>
+    </div>
+  </div>
+
+  <!-- WED 8/12 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Wed · <b>August 12</b></div>
+      <div class="day-tags"><span class="tag coverage">Stangs Final Loop</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Adi</b> All Day Sport Camp · Turtle Lake (9:00 AM – 4:00 PM)</div>
+        <div class="item work"><b>Work 9:30–1</b> Scale track content validation and Shopify transaction check</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item camp"><b>Ana</b> YPC Hadestown Camp (1:00 PM – 4:00 PM)</div>
+        <div class="item girls"><b>Ana</b> Stangs Madison final class iteration execution</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THU 8/13 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Thu · <b>August 13</b></div>
+      <div class="day-tags"><span class="tag coverage">Dual Camps Window</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Adi</b> All Day Sport Camp · Turtle Lake (9:00 AM – 4:00 PM · Final Day)</div>
+        <div class="item work"><b>Work 9:30–1</b> Automated outreach metrics verification and template updates</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item camp"><b>Ana</b> YPC Hadestown Camp (1:00 PM – 4:00 PM)</div>
+        <div class="item work"><b>Work 1–4:30</b> Content generation and platform filing checks</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRI 8/14 -->
+  <div class="day event">
+    <div class="day-head">
+      <div class="day-date">Fri · <b>August 14</b></div>
+      <div class="day-tags"><span class="tag event">YPC Performance</span><span class="tag shabbat">Shabbat Eve</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item open-line"><b>Adi AM</b> Free configuration open line</div>
+        <div class="item work"><b>Work 9:30–12</b> Week-ending conversion tracking and revenue summary compilation</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item camp"><b>Ana</b> YPC Hadestown Camp (1:00 PM – 4:00 PM · Final Day Showcase)</div>
+        <div class="item family"><b>Shabbat</b> Integrated baseline family support structure active</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAT 8/15 -->
+  <div class="day weekend">
+    <div class="day-head">
+      <div class="day-date">Sat · <b>August 15</b></div>
+      <div class="day-tags"><span class="tag">Free Tracking</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item selfcare">Unscheduled sensory stabilization block</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item family">Organic family interaction patterns</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUN 8/16 -->
+  <div class="day weekend">
+    <div class="day-head">
+      <div class="day-date">Sun · <b>August 16</b></div>
+      <div class="day-tags"><span class="tag">Next Phase Setup</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item home">Resource allocation logistics and setup for upcoming camp block</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item house">Standard sanitation processing pipeline tracking</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-label">Week 3 · August 17–23 · Focused Camp & Asynchronous Split Loop</div>
+
+  <!-- MON 8/17 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Mon · <b>August 17</b></div>
+      <div class="day-tags"><span class="tag coverage">Adi Sport Camp</span><span class="tag theme">Mon Reset</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Adi</b> All Day Sport Camp · Turtle Lake (9:00 AM – 4:00 PM)</div>
+        <div class="item work"><b>Work 9:30–1</b> Scale asset construction loop and analytics verification</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item open-line"><b>Ana PM</b> Low-demand independent plan outline loop</div>
+        <div class="item work"><b>Work 1–4:30</b> Structural administration updates via Buffer arrays</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUE 8/18 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Tue · <b>August 18</b></div>
+      <div class="day-tags"><span class="tag coverage">Adi Sport Camp</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Adi</b> All Day Sport Camp · Turtle Lake (9:00 AM – 4:00 PM)</div>
+        <div class="item work"><b>Work 9:30–1</b> Mindful Messaging layout updates and automated testing loops</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item open-line"><b>Ana PM</b> Flexible space line</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WED 8/19 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Wed · <b>August 19</b></div>
+      <div class="day-tags"><span class="tag coverage">Adi Sport Camp</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Adi</b> All Day Sport Camp · Turtle Lake (9:00 AM – 4:00 PM)</div>
+        <div class="item work"><b>Work 9:30–1</b> Brand digital component styling and asset compilation</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item open-line"><b>Ana PM</b> Activity choice alignment</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THU 8/20 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Thu · <b>August 20</b></div>
+      <div class="day-tags"><span class="tag coverage">Adi Sport Camp Final</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Adi</b> All Day Sport Camp · Turtle Lake (9:00 AM – 4:00 PM · Final Day)</div>
+        <div class="item work"><b>Work 9:30–1</b> Platform asset review and long-form tracking configuration</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item open-line"><b>Ana PM</b> Flexible time frame</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRI 8/21 -->
+  <div class="day">
+    <div class="day-head">
+      <div class="day-date">Fri · <b>August 21</b></div>
+      <div class="day-tags"><span class="tag shabbat">Shabbat Eve</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item open-line"><b>Girls AM</b> Shared low-demand execution baseline layout</div>
+        <div class="item work"><b>Work 9:30–12</b> Asset stabilization metrics compilation and system filing</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item open-line"><b>Girls PM</b> Activity open line tracking</div>
+        <div class="item family"><b>Shabbat</b> Full system transition and budget verification pattern</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAT 8/22 -->
+  <div class="day weekend">
+    <div class="day-head">
+      <div class="day-date">Sat · <b>August 22</b></div>
+      <div class="day-tags"><span class="tag">System Rest</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item selfcare">Zero demand implementation baseline</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item family">Low-stimulus environmental tracking</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUN 8/23 -->
+  <div class="day weekend">
+    <div class="day-head">
+      <div class="day-date">Sun · <b>August 23</b></div>
+      <div class="day-tags"><span class="tag">Transition Sync</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item schoolprep"><b>School Prep</b> Materials audit and sorting process initiates</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item house">Outer boundary waste deployment execution</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-label">Week 4 · August 24–31 · The Grand Transition & Sensory Adaptation Gap</div>
+
+  <!-- MON 8/24 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Mon · <b>August 24</b></div>
+      <div class="day-tags"><span class="tag coverage">Transition Gap</span><span class="tag theme">Mon Reset</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item open-line"><b>Ana AM</b> ____________________</div>
+        <div class="item open-line"><b>Adi AM</b> ____________________</div>
+        <div class="item work"><b>Work 9:30–1</b> Asynchronous digital platform content development and sorting</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item open-line"><b>Ana PM</b> ____________________</div>
+        <div class="item open-line"><b>Adi PM</b> ____________________</div>
+        <div class="item schoolprep"><b>Sensory Sync</b> First systematic garment tag validation and wear check (-15m sleep shift begins)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUE 8/25 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Tue · <b>August 25</b></div>
+      <div class="day-tags"><span class="tag coverage">Transition Gap</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item open-line"><b>Ana AM</b> ____________________</div>
+        <div class="item open-line"><b>Adi AM</b> ____________________</div>
+        <div class="item work"><b>Work 9:30–1</b> Passive asset monitoring loop and subscriber list metrics filing</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item open-line"><b>Ana PM</b> ____________________</div>
+        <div class="item open-line"><b>Adi PM</b> ____________________</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WED 8/26 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Wed · <b>August 26</b></div>
+      <div class="day-tags"><span class="tag coverage">Transition Gap</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item open-line"><b>Ana AM</b> ____________________</div>
+        <div class="item open-line"><b>Adi AM</b> ____________________</div>
+        <div class="item work"><b>Work 9:30–1</b> Buffer automated array deployment strategy and formatting loops</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item open-line"><b>Ana PM</b> ____________________</div>
+        <div class="item open-line"><b>Adi PM</b> ____________________</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THU 8/27 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Thu · <b>August 27</b></div>
+      <div class="day-tags"><span class="tag coverage">Transition Gap</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item open-line"><b>Ana AM</b> ____________________</div>
+        <div class="item open-line"><b>Adi AM</b> ____________________</div>
+        <div class="item work"><b>Work 9:30–1</b> Scale tracking structural asset updates and template verification</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item open-line"><b>Ana PM</b> ____________________</div>
+        <div class="item open-line"><b>Adi PM</b> ____________________</div>
+        <div class="item schoolprep"><b>Sensory Sync</b> Logistics container and gear organization block (Segmented approach)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRI 8/28 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Fri · <b>August 28</b></div>
+      <div class="day-tags"><span class="tag coverage">Transition Gap</span><span class="tag shabbat">Shabbat Eve</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item open-line"><b>Ana AM</b> ____________________</div>
+        <div class="item open-line"><b>Adi AM</b> ____________________</div>
+        <div class="item work"><b>Work 9:30–12</b> August operational metrics analysis and closing ledger pass</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item open-line"><b>Ana PM</b> ____________________</div>
+        <div class="item open-line"><b>Adi PM</b> ____________________</div>
+        <div class="item family"><b>Shabbat</b> Gathering and low-demand transition loop</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAT 8/29 -->
+  <div class="day weekend">
+    <div class="day-head">
+      <div class="day-date">Sat · <b>August 29</b></div>
+      <div class="day-tags"><span class="tag">System Rest</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item selfcare">Complete operational boundary protection window</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item family">Sensory minimization deployment and rest sequence</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUN 8/30 -->
+  <div class="day weekend">
+    <div class="day-head">
+      <div class="day-date">Sun · <b>August 30</b></div>
+      <div class="day-tags"><span class="tag">Final Autumn Transition</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item schoolprep">Definitive equipment integration and final check pass</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item house">Standard sanitary waste tracking extraction loop</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MON 8/31 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Mon · <b>August 31</b></div>
+      <div class="day-tags"><span class="tag coverage">Terminus Loop</span><span class="tag theme">Mon Reset</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item open-line"><b>Ana AM</b> ____________________</div>
+        <div class="item open-line"><b>Adi AM</b> ____________________</div>
+        <div class="item work"><b>Work 9:30–1</b> September architectural strategy blueprint setup and system initialization</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item open-line"><b>Ana PM</b> ____________________</div>
+        <div class="item open-line"><b>Adi PM</b> ____________________</div>
+        <div class="item schoolprep"><b>Sensory Sync</b> Final garment verification step and sleep cycle matching stabilization</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="colophon">
+    August tracking sequence terminated.<br>
+    Post-celebration assets preserved · Asynchronous work integrity maintained · Sensory adaptation steps fully deployed.<br>
+    Open text lines function to preserve autonomy and balance.
+  </footer>
+
+</div>
+</body>
+</html>

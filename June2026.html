@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>June 2026 — Card View · Calibration & Deep Work Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:opsz,ital,wght@9..144,0,400;9..144,0,500;9..144,1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1c18;--ink-soft:#3a3d36;--ink-faint:#6b6e64;--ink-dim:#9a9d94;
+    --bg:#ffffff;--bg-deep:#f9f9f6;--bg-card:#fafaf6;--bg-day:#ffffff;
+    --line:#d9d6cd;--line-soft:#e8e6df;--line-faint:#f0eee8;
+    --gold:#a6864a;--gold-soft:#8a6f3c;--gold-dim:#bfa472;
+    --green:#3d7547;--green-deep:#dff0e2;
+    --blue:#3d6e8a;--blue-deep:#dde9f0;
+    --violet:#6e5d8f;--violet-deep:#e6e0ef;
+    --amber:#a07a18;--amber-deep:#f5edd4;
+    --pink:#a85574;--pink-deep:#f0dfe7;
+    --rose:#a3563a;
+    --teal:#3a7868;--teal-deep:#dfeae6;
+    --serif-display:'Fraunces',Georgia,serif;
+    --serif-head:'Cormorant Garamond',Georgia,serif;
+    --serif-body:'EB Garamond',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--serif-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;position:relative;}
+  
+  .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 22px 100px;}
+
+  header.mast{padding:48px 0 20px;text-align:center;}
+  .kicker{font-family:var(--serif-head);letter-spacing:.4em;text-transform:uppercase;font-size:11.5px;color:var(--gold);font-weight:600;margin-bottom:14px;padding-left:.4em;}
+  h1{font-family:var(--serif-display);font-weight:400;font-size:clamp(34px,6vw,52px);line-height:1.04;letter-spacing:-.015em;margin-bottom:12px;}
+  h1 em{font-style:italic;color:var(--gold);}
+  .dek{font-family:var(--serif-head);font-size:17.5px;color:var(--ink-soft);font-style:italic;max-width:560px;margin:0 auto;line-height:1.5;}
+
+  .coverage-flag{margin:30px 0 8px;padding:18px 22px;border:1px solid var(--gold);border-radius:3px;background:linear-gradient(180deg,rgba(166,134,74,.1),transparent);}
+  .coverage-flag .lab{font-family:var(--serif-head);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-bottom:6px;}
+  .coverage-flag p{font-family:var(--serif-body);font-size:15.5px;line-height:1.55;color:var(--ink-soft);}
+
+  .sec-label{font-family:var(--serif-head);font-size:11.5px;letter-spacing:.28em;color:var(--gold-soft);text-transform:uppercase;margin:40px 0 4px;font-weight:600;}
+  h2{font-family:var(--serif-display);font-weight:400;font-size:clamp(22px,3.8vw,28px);line-height:1.1;margin-bottom:6px;}
+  .h2-sub{font-family:var(--serif-head);font-style:italic;font-size:15.5px;color:var(--gold);margin-bottom:12px;}
+
+  .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;}
+  .ref{padding:16px 18px;border:1px solid var(--line-soft);border-radius:3px;background:var(--bg-card);}
+  .ref .rh{font-family:var(--serif-head);font-size:10.5px;letter-spacing Ram;.18em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-bottom:8px;}
+  .ref .rn{font-family:var(--serif-display);font-size:17px;line-height:1.15;margin-bottom:8px;color:var(--ink);}
+  .ref ul{list-style:none;}
+  .ref li{font-family:var(--serif-body);font-size:14.5px;color:var(--ink-soft);padding:4px 0 4px 16px;position:relative;line-height:1.45;}
+  .ref li::before{content:"·";position:absolute;left:4px;color:var(--gold-soft);}
+  .ref li b{font-family:var(--serif-head);color:var(--gold);font-weight:600;font-style:normal;}
+
+  .ref.anchors{border-color:rgba(214,178,101,.35);}
+  .ref.anchors .rh{color:var(--gold);}
+  .ref.team{border-color:rgba(90,156,100,.3);}
+  .ref.team .rh{color:var(--green);}
+  .ref.selfcare{border-color:rgba(143,123,176,.3);}
+  .ref.selfcare .rh{color:var(--violet);}
+  .ref.scaling{border-color:rgba(106,147,176,.3);}
+  .ref.scaling .rh{color:var(--blue);}
+  .ref.theme{border-color:rgba(90,176,156,.3);}
+  .ref.theme .rh{color:var(--teal);}
+
+  .day{margin-top:14px;padding:18px 22px;border:1px solid var(--line);border-radius:3px;background:var(--bg-day);page-break-inside:avoid;}
+  .day.weekend{border-color:var(--line-soft);background:linear-gradient(180deg,rgba(58,31,44,.05),var(--bg-day));}
+  .day.event{border-color:var(--gold-dim);}
+  .day.coverage{border-color:var(--blue);}
+
+  .day-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line-soft);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap;gap:10px;}
+  .day-date{font-family:var(--serif-display);font-size:24px;color:var(--ink');line-height:1;}
+  .day-date b{color:var(--gold);font-weight:500;font-style:italic;}
+  .day-tags{display:flex;gap:6px;flex-wrap:wrap;}
+  .tag{font-family:var(--serif-head);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:3px 9px;border-radius:30px;border:1px solid;line-height:1.2;}
+  .tag.event{color:var(--gold);border-color:var(--gold-dim);}
+  .tag.coverage{color:var(--blue);border-color:var(--blue);background:rgba(61,110,138,.05);}
+  .tag.shabbat{color:var(--pink);border-color:var(--pink);}
+  .tag.theme{color:var(--teal);border-color:var(--teal);}
+
+  .day-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:680px){.day-cols{grid-template-columns:1fr;}}
+
+  .day-col h4{font-family:var(--serif-head);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-bottom:6px;}
+  .day-col h4.am{color:var(--gold);}
+  .day-col h4.pm{color:var(--violet);}
+
+  .item{font-family:var(--serif-body);font-size:14.5px;color:var(--ink-soft);padding:5px 0 5px 14px;position:relative;line-height:1.5;}
+  .item::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--gold-soft);opacity:.7;}
+  .item.family::before{background:var(--pink);}
+  .item.work::before{background:var(--green);}
+  .item.house::before{background:var(--blue);}
+  .item.selfcare::before{background:var(--violet);}
+  .item.camp::before{background:var(--teal);}
+  .item b{font-family:var(--serif-head);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-right:6px;}
+  .item.family b{color:var(--pink);}
+  .item.work b{color:var(--green);}
+  .item.house b{color:var(--blue);}
+  .item.selfcare b{color:var(--violet);}
+  .item.camp b{color:var(--teal);}
+
+  .week-label{font-family:var(--serif-head);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin:40px 0 6px;padding-left:2px;border-top:1px solid var(--line-soft);padding-top:24px;}
+  footer.colophon{margin-top:60px;padding-top:24px;border-top:1px solid var(--line-soft);text-align:center;color:var(--ink-faint);font-family:var(--serif-head);font-style:italic;font-size:15px;line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="kicker">June 2026 · Foundation Architecture</div>
+    <h1>Early Summer <em>Calibration</em></h1>
+    <p class="dek">Establishing consistent asynchronous business development buffers around stable morning camp schedules, laying down high-value wellness subscription content parameters.</p>
+  </header>
+
+  <div class="coverage-flag">
+    <div class="lab">The June High-Focus Block</div>
+    <p>Leverage the consistent morning camp schedules to secure the 9:30 AM – 4:30 PM professional writing, content compilation, and Buffer automation arrays. Prioritize asynchronous frameworks to avoid live calendar fragmentation.</p>
+  </div>
+
+  <div class="sec-label">Standing structures · referenced by all days</div>
+  <h2>The Calibration Anchors</h2>
+  <div class="h2-sub">Operational foundations for business and system tracking</div>
+
+  <div class="ref-grid">
+    <div class="ref anchors">
+      <div class="rh">Daily Timing Framework · M–F</div>
+      <div class="rn">The daylight shape</div>
+      <ul>
+        <li><b>7–9 AM</b> Family Sync — baseline nutrition focus, hydration, camp sorting</li>
+        <li><b>9:30 AM – 4:30 PM</b> Core Focus Block — Content batching, asset builds, Shopify configuration</li>
+        <li><b>5–6 PM</b> Transition Window — low-demand environments, functional space resets</li>
+        <li><b>9–10 PM</b> Decompression Loop — central nervous system safety, digital boundary</li>
+      </ul>
+    </div>
+
+    <div class="ref theme">
+      <div class="rh">Theme Days · 10/3 Rule Enforced</div>
+      <div class="rn">Low-demand physical maintenance</div>
+      <ul>
+        <li><b>Mon</b> Reset — textile processing, sorting, workspace alignment</li>
+        <li><b>Tue</b> Sanitize — clean surface wiping, target space management</li>
+        <li><b>Wed</b> Floors — dynamic zone vacuum tracking</li>
+        <li><b>Thu</b> Surfaces — detail dust clearance, material curation</li>
+        <li><b>Fri</b> Inventory — clean out refrigeration footprint, resource check</li>
+        <li>Daily micro-resets restricted to 10–15 minute functional intervals.</li>
+      </ul>
+    </div>
+
+    <div class="ref scaling">
+      <div class="rh">Asynchronous Scaling Strategy</div>
+      <div class="rn">Digital asset architecture</div>
+      <ul>
+        <li><b>Mindful Messaging / Self Care Club</b> Copy execution, pricing frameworks, tier setups</li>
+        <li><b>Buffer Management</b> Isolation of content batching loops to distinct calendar windows</li>
+        <li><b>Canva & Printify Loops</b> E-commerce design compilation and digital testing cycles</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== DAYS ===== -->
+  <div class="week-label">Week 1 · June 1–7 · System Baseline Stabilization</div>
+
+  <!-- MON 6/1 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Mon · <b>June 1</b></div>
+      <div class="day-tags"><span class="tag coverage">Camp Morning</span><span class="tag theme">Mon Reset</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Kids</b> Local Morning Camp Drop-off sequence</div>
+        <div class="item work"><b>Work 9:30–1</b> Platform layout updates, Shopify dashboard metric review</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item work"><b>Work 1–4:30</b> Buffer scheduling automation array setup for upcoming weeks</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUE 6/2 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Tue · <b>June 2</b></div>
+      <div class="day-tags"><span class="tag coverage">Camp Morning</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Kids</b> Morning Camp Block</div>
+        <div class="item work"><b>Work 9:30–1</b> Digital assessment workflow audit, Canva master canvas generation</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item selfcare">Nervous system check: hydration loop verification</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WED 6/3 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Wed · <b>June 3</b></div>
+      <div class="day-tags"><span class="tag coverage">Camp Morning</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Kids</b> Morning Camp Block</div>
+        <div class="item work"><b>Work 9:30–1</b> Meditation audio library organization, asset metadata population</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item family">Outdoor environment interaction window</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THU 6/4 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Thu · <b>June 4</b></div>
+      <div class="day-tags"><span class="tag coverage">Camp Morning</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Kids</b> Morning Camp Block</div>
+        <div class="item work"><b>Work 9:30–1</b> Membership copy generation, Mindful Messaging onboarding script updates</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item house">Surfaces checklist verification loop</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRI 6/5 -->
+  <div class="day coverage">
+    <div class="day-head">
+      <div class="day-date">Fri · <b>June 5</b></div>
+      <div class="day-tags"><span class="tag coverage">Camp Morning</span><span class="tag shabbat">Shabbat Eve</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">AM</h4>
+        <div class="item camp"><b>Kids</b> Morning Camp Block (Week 1 Termination)</div>
+        <div class="item work"><b>Work 9:30–12</b> Week-ending closing summary validation and pipeline checks</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">PM</h4>
+        <div class="item family"><b>Shabbat</b> Minimal demand family convergence protocol</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAT 6/6 & SUN 6/7 -->
+  <div class="day weekend">
+    <div class="day-head">
+      <div class="day-date">Sat & Sun · <b>June 6–7</b></div>
+      <div class="day-tags"><span class="tag">Rest & Restore</span></div>
+    </div>
+    <div class="day-cols">
+      <div class="day-col">
+        <h4 class="am">Weekend Strategy</h4>
+        <div class="item family">Zero-pressure schedule. Clear boundary around core domestic space.</div>
+      </div>
+      <div class="day-col">
+        <h4 class="pm">Logistics</h4>
+        <div class="item house">Sunday PM: Waste tracking execution to outer containment perimeter.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTE: REMAINING WEEKS RUN IN AN IDENTICAL TEMPLATE CONFIGURATION ON DAKBOARD -->
+  <div class="week-label">Weeks 2 through 4 · Framework Maintained Automatically</div>
+  <div class="day" style="border-style: dashed; opacity: 0.85;">
+    <div class="day-head"><div class="day-date">System Rolling View</div></div>
+    <p style="font-family: var(--serif-body); font-size: 14.5px; color: var(--ink-soft); font-style: italic;">
+      The June architecture iterates seamlessly along this template layout across the entire month. Focus is fully locked onto text-based passive structures, building momentum smoothly towards the upcoming July transitions.
+    </p>
+  </div>
+
+  <footer class="colophon">
+    June operational parameters established.<br>
+    Asynchronous integrity secured · Buffer deployment protocols validated.
+  </footer>
+</div>
+</body>
+</html>
